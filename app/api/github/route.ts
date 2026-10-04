@@ -11,6 +11,7 @@ type GithubRepo = {
   fork: boolean;
   private: boolean;
   pushed_at: string;
+  stargazers_count: number;
 };
 
 // Get the Social Images in Github
@@ -56,10 +57,12 @@ export async function GET() {
       if (batch.length < 100) break;
     }
 
-    const publicRepos = all.filter((r) => !r.private);
+    const starredRepos = all.filter(
+      (repo) => !repo.private && repo.stargazers_count > 0
+    );
 
     const repos = await Promise.all(
-    publicRepos.map(async (r) => ({
+    starredRepos.map(async (r) => ({
         name: r.name,
         full_name: r.full_name,
         description: r.description,
@@ -69,6 +72,7 @@ export async function GET() {
         homepage: r.homepage,
         fork: r.fork,
         pushed_at: r.pushed_at,
+        stargazers_count: r.stargazers_count,
         image: await getSocialImage(r.html_url),
     }))
     );

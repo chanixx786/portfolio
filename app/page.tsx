@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Star } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Experience from "./experience";
 import { useEffect, useState } from "react";
@@ -113,7 +113,7 @@ export default function Home() {
                 </p>
 
                 <h1 className="mt-2 text-balance text-xl tracking-widest font-bold tracking-tight font-maven-pro text-foreground sm:text-5xl">
-                  <span className="text-foreground/60">Christian</span> Tabanao
+                  Christian Tabanao
                 </h1>
               </div>
 
@@ -186,6 +186,11 @@ export default function Home() {
 
                           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
+                          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-medium text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                            <Star className="h-3 w-3 fill-current text-violet-300" aria-hidden="true" />
+                            {project.stars}
+                          </span>
+
                           <span className="absolute bottom-2 left-2 text-xs font-medium text-white uppercase tracking-widest opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                             {project.title}
                           </span>
@@ -205,18 +210,21 @@ export default function Home() {
             </div>
           </Reveal>
         </section>
-        <section className="flex min-h-svh justify-center overflow-hidden px-6 py-24">
+
+        {/* Certificate Section */}
+        <section className="flex h-svh min-h-svh items-center justify-center overflow-hidden px-6 py-24">
           <Reveal delay={300}>
-            <div className="mx-auto flex w-full max-w-5xl flex-col">
+            <div className="mx-auto flex h-[calc(100svh-12rem)] w-full max-w-5xl flex-col">
               <Certificate />
             </div>
           </Reveal>
         </section>
       </main>
       <footer id="contact" className="relative z-10 w-full text-white">
+        <hr className="border-white/10" />
         <div className="mx-auto w-full max-w-5xl py-16">
           {/* Bottom bar */}
-          <div className="mx-6 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm md:flex-row md:items-center md:justify-between">
+          <div className="mx-6 flex flex-col gap-6 text-sm md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col gap-1">
               <span className="font-bold tracking-widest">TABS</span>
               <span className="text-white/60">

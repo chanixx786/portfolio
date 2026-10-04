@@ -5,6 +5,10 @@ export type Repo = {
   language?: string | null;
   topics?: string[];
   image?: string | null;
+  html_url?: string;
+  homepage?: string | null;
+  pushed_at?: string;
+  stargazers_count?: number;
 };
 
 export type Project = {
@@ -13,6 +17,10 @@ export type Project = {
   description: string;
   image: string | null;
   tech: string[];
+  githubUrl: string | null;
+  demoUrl: string | null;
+  lastUpdated: string | null;
+  stars: number;
 };
 
 // Optional overrides by repo name (case-insensitive). Listed repos come first, in this order.
@@ -48,6 +56,10 @@ export function toProjects(repos: Repo[]): Project[] {
             ? `https://opengraph.githubassets.com/1/${repo.full_name}`
             : null),
         tech,
+        githubUrl: repo.html_url ?? null,
+        demoUrl: repo.homepage ?? null,
+        lastUpdated: repo.pushed_at ?? null,
+        stars: repo.stargazers_count ?? 0,
       };
     });
 }

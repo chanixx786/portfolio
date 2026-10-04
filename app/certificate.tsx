@@ -1,184 +1,76 @@
-"use client";
+import { ArrowUpRight, Award, Eye, FileText } from "lucide-react";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-
-
-const certificates = [
-  {
-    title: "",
-    issuer: "",
-    period: "",
-    href: "",
-    points: [
-      "",
-      ""
-    ],
-    stack: [] as string[],
-  },
-];
-
-function Node({ small = false }: { small?: boolean }) {
-  const outer = small ? "h-3 w-3" : "h-5 w-5";
-  const inner = small ? "h-1 w-1" : "h-2 w-2";
-  return (
-    <span
-      className={`${outer} shrink-0 rounded-full border border-foreground/60 flex items-center justify-center bg-background`}
-    >
-      <span className={`${inner} rounded-full bg-foreground`} />
-    </span>
-  );
-}
+const certificate = {
+  title: "Networking Basic",
+  description:
+    "A foundational networking credential covering the essentials of modern computer networks.",
+  href: "/certificate/Networking%20Basic.pdf",
+};
 
 export default function Certificate() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
-
-  const update = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    setEdge({
-      start: el.scrollLeft <= 4,
-      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
-    });
-  };
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const go = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-
-  const arrow =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 text-foreground/80 transition-colors hover:border-violet-500 hover:text-violet-500 disabled:pointer-events-none disabled:opacity-30";
-
   return (
-    <div className="flex flex-1 flex-col gap-12 text-left">
-      <div className="flex items-end justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-bold uppercase tracking-widest">
-            CERTIFICATES
-          </h1>
-          <p className="text-sm text-foreground/60">
-            Courses and credentials I&apos;ve earned.
-          </p>
-        </div>
-
-        <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label="Previous"
-            onClick={() => go(-1)}
-            disabled={edge.start}
-            className={arrow}
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next"
-            onClick={() => go(1)}
-            disabled={edge.end}
-            className={arrow}
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
+    <div className="flex h-full min-h-0 w-full flex-col gap-8 text-left">
+      <div className="flex shrink-0 flex-col gap-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-violet-500">
+          Credentials
+        </p>
+        <h1 className="text-2xl font-bold uppercase tracking-widest">
+          Certificates
+        </h1>
+        <p className="text-sm text-foreground/60">
+          A selection of courses and credentials I&apos;ve earned.
+        </p>
       </div>
 
-      <div
-        ref={trackRef}
-        onScroll={update}
-        className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {certificates.map((cert, i) => {
-          const isLast = i === certificates.length - 1;
-
-          const card = (
-            <div className="group flex h-full flex-col gap-4 rounded-xl border border-foreground/10 p-5 transition-colors hover:border-violet-500/60">
-              <div className="flex flex-col">
-                <p className="font-maven-pro text-lg font-bold text-foreground">
-                  {cert.title}
-                </p>
-                <p className="text-sm font-medium text-foreground/80">
-                  {cert.issuer}
-                </p>
-                <span className="text-xs text-foreground/60">
-                  {cert.period}
-                </span>
-              </div>
-
-              <ul className="flex flex-col gap-2">
-                {cert.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2 text-sm text-foreground/70"
-                  >
-                    <span className="mt-1">
-                      <Node small />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Pinned to the bottom of the column */}
-              <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                <div className="flex flex-wrap gap-2">
-                  {cert.stack.map((tech) => (
-                    <Badge key={tech} variant="secondary">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                {cert.href && (
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-foreground/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-500" />
-                )}
-              </div>
+      <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto pr-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:overflow-hidden">
+        <article className="flex min-h-0 flex-col justify-between rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-6 sm:p-8">
+          <div>
+            <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-500">
+              <Award className="h-6 w-6" aria-hidden="true" />
             </div>
-          );
 
-          return (
-            <div
-              key={i}
-              className="flex shrink-0 basis-[85%] snap-start flex-col gap-4 sm:basis-1/2 lg:basis-1/3"
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/50">
+              Certificate of completion
+            </p>
+            <h2 className="mt-3 font-maven-pro text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {certificate.title}
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/65">
+              {certificate.description}
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={certificate.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              {/* Timeline: ring node + line running across the row */}
-              <div className="flex items-center">
-                <Node />
-                <span
-                  className={`h-px flex-1 ${
-                    isLast
-                      ? "bg-gradient-to-r from-foreground/30 to-transparent"
-                      : "bg-foreground/30"
-                  }`}
-                />
-              </div>
+              <Eye className="h-4 w-4" aria-hidden="true" />
+              View full certificate
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <span className="inline-flex items-center gap-2 rounded-full border border-foreground/10 px-4 py-2.5 text-sm text-foreground/60">
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              PDF document
+            </span>
+          </div>
+        </article>
 
-              <div className="mr-4 flex-1">
-                {cert.href ? (
-                  <a
-                    href={cert.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block h-full"
-                  >
-                    {card}
-                  </a>
-                ) : (
-                  card
-                )}
-              </div>
-            </div>
-          );
-        })}
+        <div className="group relative min-h-[20rem] overflow-hidden rounded-2xl border border-foreground/10 bg-muted shadow-2xl shadow-violet-500/5 lg:min-h-0">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-violet-500/70 to-transparent" />
+          <iframe
+            title={`${certificate.title} certificate preview`}
+            src={`${certificate.href}#view=FitH`}
+            className="h-full min-h-[20rem] w-full bg-white lg:min-h-0"
+          >
+
+          </iframe>
+          <a href={certificate.href} target="_blank" rel="noopener noreferrer">
+              Open the {certificate.title} certificate.
+            </a>
+        </div>
       </div>
     </div>
   );

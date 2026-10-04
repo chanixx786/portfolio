@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink, GitBranch, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { fetchProjects, type Project } from "@/lib/project";
 
@@ -64,9 +65,9 @@ export default function ProjectPage() {
   return (
     <div className="flex h-svh flex-col gap-4 py-6 md:py-10">
       <header className="flex items-center gap-x-4 px-6 text-foreground/60 md:px-10">
-        <a href="/">
-          <ArrowLeft />
-        </a>
+        <Link href="/" aria-label="Back to home">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
         <h1 className="text-2xl font-bold uppercase tracking-widest">
           Selected Projects
         </h1>
@@ -81,7 +82,7 @@ export default function ProjectPage() {
             <p className="text-sm text-foreground/60">
               {status === "loading" && "Loading projects..."}
               {status === "error" && "Could not load projects from GitHub."}
-              {status === "done" && "No matching repositories found."}
+              {status === "done" && "No starred repositories found."}
             </p>
           </section>
         ) : (
@@ -106,18 +107,54 @@ export default function ProjectPage() {
                   )}
                 </div>
 
-                {/* Title tile */}
-                <div className="flex min-h-0 items-center justify-center overflow-hidden rounded-xl p-5 md:col-span-4 md:row-span-2">
-                  <h2 className="font-maven-pro text-4xl font-bold text-foreground uppercase md:text-5xl">
-                    {project.title}
-                  </h2>
+                {/* Title and quick links */}
+                <div className="flex min-h-0 flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.03] p-5 md:col-span-4 md:row-span-2">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-violet-500">
+                      <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      {project.stars} {project.stars === 1 ? "star" : "stars"}
+                    </div>
+                    <h2 className="mt-3 font-maven-pro text-3xl font-bold leading-none text-foreground uppercase md:text-4xl">
+                      {project.title}
+                    </h2>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 px-3 py-1.5 text-xs font-medium text-foreground/70 transition-colors hover:border-violet-500 hover:text-violet-500"
+                      >
+                        <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                        Source
+                      </a>
+                    )}
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-500 transition-colors hover:bg-violet-500 hover:text-white"
+                      >
+                        Live demo
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 {/* Description tile */}
-                <div className="flex min-h-0 items-center overflow-hidden rounded-xl border border-foreground/10 p-5 md:col-span-4 md:row-span-2">
-                  <p className="text-sm text-foreground/70">
+                <div className="flex min-h-0 flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 p-5 md:col-span-4 md:row-span-2">
+                  <p className="text-sm leading-relaxed text-foreground/70">
                     {project.description}
                   </p>
+                  {project.lastUpdated && (
+                    <p className="mt-4 text-xs text-foreground/45">
+                      Updated {new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(project.lastUpdated))}
+                    </p>
+                  )}
                 </div>
 
                 {/* Tech tile */}
