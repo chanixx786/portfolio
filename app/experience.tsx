@@ -40,15 +40,18 @@ function Node({ small = false }: { small?: boolean }) {
 
 export default function Experience() {
   return (
-    <div className="flex w-full flex-col gap-12 text-left">
-      <div className="flex flex-col gap-2">
-        <h1 className=" text-2xl font-bold uppercase tracking-widest">
-          EXPERIENCE
-        </h1>
-        <p className="text-sm text-foreground/60">
-          A list of my professional experience and skills.
+    <div className="flex h-full min-h-0 w-full flex-col gap-6 text-left sm:gap-8">
+      <header className="flex shrink-0 flex-col gap-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-violet-500">
+          Background
         </p>
-      </div>
+        <h1 className="font-maven text-3xl font-bold tracking-[-0.04em] text-foreground sm:text-4xl">
+          Experience
+        </h1>
+        <p className="max-w-xl text-sm leading-6 text-foreground/60">
+          A selection of my professional experience and skills.
+        </p>
+      </header>
 
       <div className="relative flex flex-col-reverse pl-8">
         <span className="absolute left-2.5 top-0 bottom-2 w-px bg-gradient-to-t from-foreground/40 to-transparent" />

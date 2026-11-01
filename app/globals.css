@@ -145,3 +145,25 @@
     color: var(--color-foreground);
   }
 }
+
+@keyframes hero-gallery-drift {
+  from {
+    transform: translate3d(-54%, -50%, 0);
+  }
+
+  to {
+    transform: translate3d(-46%, -50%, 0);
+  }
+}
+
+.hero-gallery-track {
+  animation: hero-gallery-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gallery-track {
+    animation: none;
+    transform: translate3d(-50%, -50%, 0);
+  }
+}
